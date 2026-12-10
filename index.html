@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Kix &amp; Sole · Condition tags</title>
+<title>Kix &amp; Sole · Condition and price</title>
 <style>
 :root{--ink:#111;--mut:#666;--line:#e4e4e4;--bg:#fafafa;--acc:#111;--ok:#1a7f37}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -45,16 +45,20 @@ li .t{flex:1;min-width:0}li .n{font-weight:600;font-size:15px}li .s{font-size:13
 #sendbox .primary{background:var(--acc);color:#fff;border-color:var(--acc)}
 .intro{background:#fff;border-bottom:1px solid var(--line);padding:12px 14px;font-size:14px;color:#333}
 .intro b{color:#111}
+.pricebox{padding:14px 16px 0}.pricebox label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+.pricebox label b{color:#b42318}.pricebox .in{display:flex;align-items:center;border:1px solid #ccc;border-radius:10px;padding:0 12px;background:#fff}
+.pricebox .in span{font-size:18px;color:#333}.pricebox input{flex:1;border:0;font-size:18px;padding:11px 6px;outline:none;background:none}
+.tag.need{background:#fde8e6;color:#b42318}
 </style>
 </head><body>
 <header>
-  <div class="top"><h1>Kix &amp; Sole · Condition tags</h1><button class="send" id="sendBtn">Send</button></div>
+  <div class="top"><h1>Kix &amp; Sole · Condition &amp; price</h1><button class="send" id="sendBtn">Send</button></div>
   <div class="prog"><i id="bar"></i></div>
   <div class="count" id="count"></div>
   <input class="search" id="q" type="search" placeholder="Search shoe name, size or number" autocomplete="off">
   <div class="chips"><button data-f="todo" class="on">To tag</button><button data-f="done">Tagged</button><button data-f="all">All</button></div>
 </header>
-<div class="intro" id="intro">Pick up the pair, find it here, and tap its condition. <b>Grade the shoe in your hand.</b> The photos are only there to help you find the right pair. Everything saves on this phone as you go. Tap <b>Send</b> whenever you like; you can send more than once.</div>
+<div class="intro" id="intro">Pick up the pair, find it here, tap its condition and check its price. <b>Grade the shoe in your hand.</b> The photos are only there to help you find the right pair. Everything saves on this phone as you go. Tap <b>Send</b> whenever you like; you can send more than once.</div>
 <ul id="list"></ul>
 
 <div id="detail">
@@ -64,6 +68,7 @@ li .t{flex:1;min-width:0}li .n{font-weight:600;font-size:15px}li .s{font-size:13
   <div class="info"><h2 id="dn"></h2><div class="s" id="ds"></div></div>
   <div class="help" style="padding:0 16px">Condition</div>
   <div class="grades" id="grades"></div>
+  <div class="pricebox"><label id="plab"></label><div class="in"><span>$</span><input id="price" type="text" inputmode="decimal" autocomplete="off"></div></div>
   <input class="note" id="note" placeholder="Anything a buyer should know? (optional)">
   <div class="row"><button id="clear">Clear</button><button class="next" id="next">Save &amp; next</button></div>
   <button class="cant" id="cant">Can't find this pair</button>
@@ -88,13 +93,16 @@ const KEY="kixsole-tags-v1", TO="arc@mythifi.com";
 const P=window.PAIRS||[]; let T={}; try{T=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){T={}}
 let filter="todo", cur=-1, view=[];
 const $=id=>document.getElementById(id);
+function hasPrice(p){const t=T[p.id]||{};return !!(t.p||p.price)}
+function priceTxt(p){const t=T[p.id]||{};return t.p?("$"+t.p):(p.price?("$"+p.price+" (sticker)"):"(no price)")}
 function save(){localStorage.setItem(KEY,JSON.stringify(T));stats()}
 function label(g){const x=GRADES.find(a=>a[0]===g);return x?x[1]:(g==="MISSING"?"Can't find":"")}
-function stats(){const n=P.filter(p=>T[p.id]&&T[p.id].g).length;$("count").textContent=n+" of "+P.length+" tagged";$("bar").style.width=(P.length?100*n/P.length:0)+"%"}
+function stats(){const n=P.filter(p=>T[p.id]&&T[p.id].g).length;const np=P.filter(p=>!hasPrice(p)&&!(T[p.id]&&T[p.id].g==="MISSING")).length;$("count").textContent=n+" of "+P.length+" tagged"+(np?" · "+np+" prices to add":" · all priced");$("bar").style.width=(P.length?100*n/P.length:0)+"%"}
 function match(p,q){if(!q)return true;q=q.toLowerCase();return (p.name+" "+p.size+" "+p.id+" "+(p.code||"")).toLowerCase().includes(q)}
 function render(){
   const q=$("q").value.trim();
-  view=P.filter(p=>match(p,q)&&(filter==="all"||(filter==="done")===!!(T[p.id]&&T[p.id].g)));
+  const fin=p=>{const g=T[p.id]&&T[p.id].g;return !!g&&(g==="MISSING"||hasPrice(p))};
+  view=P.filter(p=>match(p,q)&&(filter==="all"||(filter==="done")===fin(p)));
   const ul=$("list");ul.textContent="";
   if(!view.length){const li=document.createElement("li");li.textContent=filter==="todo"&&!q?"All done. Tap Send.":"No pairs match.";ul.appendChild(li);return}
   view.forEach((p,i)=>{
@@ -104,7 +112,7 @@ function render(){
     const n=document.createElement("div");n.className="n";n.textContent=p.name;
     const s=document.createElement("div");s.className="s";s.textContent=(p.size?"Size "+p.size+" · ":"")+p.id+(p.code?" · #"+p.code:"");
     t.append(n,s);
-    const tg=document.createElement("span");const g=T[p.id]&&T[p.id].g;tg.className="tag"+(g?" done":"");tg.textContent=g?label(g):"To tag";
+    const tg=document.createElement("span");const g=T[p.id]&&T[p.id].g;const needP=g&&g!=="MISSING"&&!hasPrice(p);tg.className="tag"+(needP?" need":(g?" done":""));tg.textContent=needP?"Needs price":(g?label(g):"To tag");
     li.append(im,t,tg);li.onclick=()=>open_(i);ul.appendChild(li)});
 }
 function open_(i){
@@ -121,28 +129,33 @@ function open_(i){
     b.onclick=()=>{T[p.id]=Object.assign({},T[p.id],{g:k,at:Date.now()});save();[...gb.children].forEach(c=>c.className="");b.className="on"};
     gb.appendChild(b)});
   $("note").value=t.n||"";
+  $("price").value=t.p||p.price||"";
+  $("plab").innerHTML=p.price?"Price (from the sticker; change it if it's wrong)":"Price <b>(no price yet: please add one)</b>";
   $("detail").style.display="block";$("detail").scrollTop=0;
 }
-function keepNote(){const p=view[cur];if(!p)return;const v=$("note").value.trim();
+function keepNote(){const p=view[cur];if(!p)return;keepPrice(p);const v=$("note").value.trim();
   if(v||(T[p.id]&&T[p.id].n)){T[p.id]=Object.assign({},T[p.id],{n:v});save()}}
+function keepPrice(p){const raw=$("price").value.trim().replace(/[^0-9.]/g,"");const t=T[p.id]||{};
+  if(raw&&raw!==p.price){T[p.id]=Object.assign({},t,{p:raw});save()}else if(!raw&&t.p){delete t.p;T[p.id]=t;save()}else if(raw===p.price&&t.p){delete t.p;T[p.id]=t;save()}}
 function close_(){keepNote();$("detail").style.display="none";render()}
 $("back").onclick=close_;
 $("skip").onclick=()=>{keepNote();cur+1<view.length?open_(cur+1):close_()};
 $("next").onclick=()=>{keepNote();const p=view[cur];
   if(!(T[p.id]&&T[p.id].g)){alert("Tap a condition first, or Skip.");return}
+  if(!hasPrice(p)){alert("Add a price for this pair, or Skip.");return}
   cur+1<view.length?open_(cur+1):close_()};
 $("clear").onclick=()=>{const p=view[cur];delete T[p.id];save();open_(cur)};
 $("cant").onclick=()=>{const p=view[cur];T[p.id]=Object.assign({},T[p.id],{g:"MISSING",at:Date.now()});save();cur+1<view.length?open_(cur+1):close_()};
 document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll(".chips button").forEach(c=>c.classList.toggle("on",c===b));render()});
 $("q").oninput=render;
 function body(){const lines=P.filter(p=>T[p.id]&&(T[p.id].g||T[p.id].n)).map(p=>{const t=T[p.id];
-  return p.id+" | "+(label(t.g)||"(no grade)")+" | "+p.name+(p.size?" "+p.size:"")+(t.n?" | NOTE: "+t.n:"")});
-  return "Condition tags from Kix & Sole ("+lines.length+" of "+P.length+")\n\n"+lines.join("\n")+"\n"}
+  return p.id+" | "+(label(t.g)||"(no grade)")+" | "+priceTxt(p)+" | "+p.name+(p.size?" "+p.size:"")+(t.n?" | NOTE: "+t.n:"")});
+  return "Condition and price from Kix & Sole ("+lines.length+" of "+P.length+")\n\n"+lines.join("\n")+"\n"}
 $("sendBtn").onclick=()=>{const n=P.filter(p=>T[p.id]&&T[p.id].g).length;
   $("sendinfo").textContent=n?("Sends all "+n+" tags so far. You can keep going and send again later."):"Nothing tagged yet.";$("sendbox").style.display="flex"};
 $("close").onclick=()=>$("sendbox").style.display="none";
 $("mail").onclick=()=>{const n=P.filter(p=>T[p.id]&&T[p.id].g).length;
-  location.href="mailto:"+TO+"?subject="+encodeURIComponent("Kix & Sole condition tags ("+n+" of "+P.length+")")+"&body="+encodeURIComponent(body())};
+  location.href="mailto:"+TO+"?subject="+encodeURIComponent("Kix & Sole condition tags and prices ("+n+" of "+P.length+")")+"&body="+encodeURIComponent(body())};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(body());$("sendinfo").textContent="Copied. Paste it into an email or text to MYTHIFI."}
   catch(e){$("sendinfo").textContent="Couldn't copy on this phone. Use Email instead."}};
 stats();render();
