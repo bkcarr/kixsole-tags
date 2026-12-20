@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Kix &amp; Sole · New photos, grades and prices</title>
+<style>
+:root{--ink:#111;--mut:#5f5f5f;--line:#e4e4e4;--bg:#fafafa;--ok:#1a7f37;--red:#b42318}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #0a58ca;outline-offset:1px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 14px 10px}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px}.top h1{font-size:17px;margin:0;flex:1}
+.send{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:600}
+.prog{height:6px;background:var(--line);border-radius:3px;margin:10px 0 8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok);width:0}
+.count{font-size:13px;color:var(--mut)}
+.search{width:100%;font-size:16px;padding:11px 12px;border:1px solid #bbb;border-radius:10px;margin-top:8px}
+.chips{display:flex;gap:8px;margin-top:8px;overflow-x:auto}.chips button{flex:none;border:1px solid #bbb;background:#fff;border-radius:20px;padding:7px 12px;font-size:14px}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.intro{background:#fff;border-bottom:1px solid var(--line);padding:12px 14px;font-size:14px;color:#333}
+ul{list-style:none;margin:0 auto;padding:6px 0 80px;max-width:760px}
+li button.r{display:flex;width:100%;gap:12px;align-items:center;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:#fff;text-align:left}
+li img{width:68px;height:68px;object-fit:cover;border-radius:8px;background:#f4f4f4;flex:none}
+li .t{flex:1;min-width:0}li .n{font-weight:600;font-size:15px;overflow-wrap:anywhere}li .s{font-size:13px;color:var(--mut)}
+li p{padding:24px 14px;color:var(--mut)}
+.tag{font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;background:#eee;color:#444;white-space:nowrap}.tag.done{background:#dcf5e3;color:var(--ok)}.tag.need{background:#fde8e6;color:var(--red)}
+#detail{display:none;position:fixed;inset:0;background:#fff;z-index:10;overflow-y:auto;padding-bottom:40px}
+.dhead{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.dhead button{border:0;background:none;font-size:16px;padding:9px 6px;color:#0a58ca}.dhead .pos{flex:1;text-align:center;font-size:13px;color:var(--mut)}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#f4f4f4}
+.car img{flex:none;width:100%;height:44vh;object-fit:contain;scroll-snap-align:center;background:#f4f4f4}
+.nav{display:flex;justify-content:center;align-items:center;gap:14px;font-size:13px;color:var(--mut);padding:4px 0}.nav button{border:1px solid #bbb;background:#fff;border-radius:8px;width:40px;height:36px;font-size:18px}
+.pad{padding:0 16px}.pad h2{font-size:19px;margin:6px 0 2px}.s2{color:var(--mut);font-size:14px}
+.facts{font-size:14px;margin:6px 0 0}.facts div{margin-top:2px}
+h3.l{font-size:15px;margin:18px 0 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{text-align:left;border:2px solid #c4c4c4;background:#fff;border-radius:12px;padding:12px 14px}.opt b{display:block;font-size:16px}.opt span{font-size:13px;color:var(--mut)}
+.opt.on{border-color:var(--ok);background:#effaf2}.opt.bad.on{border-color:var(--red);background:#fff3f2}
+.grades{display:grid;gap:8px}
+.in{display:flex;align-items:center;border:1px solid #bbb;border-radius:10px;padding:0 12px}.in input{flex:1;min-width:0;border:0;font-size:18px;padding:12px 6px;background:none}
+.txt{width:100%;font-size:16px;padding:12px;border:1px solid #bbb;border-radius:10px}
+.ask{background:#fff6e5;border-radius:12px;padding:12px 14px;margin-top:16px}.ask b{display:block;margin-bottom:8px;font-size:15px}
+.row{display:flex;gap:8px;margin-top:18px}.row button{flex:1;padding:14px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:600}.row .next{flex:2;background:var(--ink);color:#fff;border-color:var(--ink)}
+.miss{color:var(--red);font-size:14px;margin-top:10px;min-height:20px}
+.cant{width:100%;border:0;background:none;color:var(--red);font-size:14px;padding:12px;margin-top:4px}
+#sendbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:18px 16px 28px}.sheet h3{margin:0 0 6px}.sheet p{color:var(--mut);font-size:14px;margin:0 0 12px}
+.sheet button{display:block;width:100%;padding:14px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:600;margin-top:8px}.sheet .primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(min-width:900px){#panel{display:grid;grid-template-columns:1.1fr 1fr;max-width:1180px;margin:0 auto;gap:20px}.car img{height:70vh}.media{position:sticky;top:60px;align-self:start}}
+</style>
+</head><body>
+<header><div class="wrap">
+  <div class="top"><h1>Kix &amp; Sole · New photos</h1><button class="send" id="sendBtn">Send</button></div>
+  <div class="prog"><i id="bar"></i></div><div class="count" id="count"></div>
+  <input class="search" id="q" type="search" placeholder="Search shoe name, size or number" aria-label="Search" autocomplete="off">
+  <div class="chips" id="chips"><button data-f="need" class="on">Needs your answer</button><button data-f="look">Just check</button><button data-f="done">Done</button><button data-f="all">All</button></div>
+</div></header>
+<div class="intro"><div class="wrap">For each pair: check the photos, pick the condition, check the price. <b>Grade the shoe in your hand, not the photo.</b> Anything already on the sticker, in your Square or on your site is filled in. It all saves on this phone, and you can tap <b>Send</b> more than once.</div></div>
+<ul id="list"></ul>
+<div id="detail" role="dialog" aria-modal="true" aria-label="Pair">
+  <div class="dhead"><button id="back">‹ List</button><div class="pos" id="pos"></div><button id="skip">Skip ›</button></div>
+  <div id="panel"><div class="media"><div class="car" id="car"></div><div class="nav"><button id="pv" aria-label="Previous photo">‹</button><span id="dots"></span><button id="nx" aria-label="Next photo">›</button></div></div>
+  <div class="pad"><h2 id="dn"></h2><div class="s2" id="ds"></div><div class="facts" id="facts"></div>
+    <h3 class="l">Photos</h3><div class="two" id="ph"></div><div id="phw" style="display:none;margin-top:8px"><input class="txt" id="phn" placeholder="What's wrong with them?" aria-label="What is wrong with the photos"></div>
+    <div id="askbox"></div>
+    <h3 class="l">Condition</h3><div class="grades" id="grades"></div>
+    <h3 class="l" id="plab">Price</h3><div class="in"><span>$</span><input id="price" inputmode="decimal" autocomplete="off" aria-labelledby="plab"></div>
+    <h3 class="l">Flaws a buyer should know about</h3><input class="txt" id="note" placeholder="Scuffs, stains, missing laces (optional)" aria-label="Flaws">
+    <div class="miss" id="miss" role="status"></div>
+    <div class="row" style="margin-top:4px"><button id="clear">Clear</button><button class="next" id="next">Save &amp; next</button></div>
+    <button class="cant" id="cant">Can't find this pair, or it's sold</button>
+  </div></div>
+</div>
+<div id="sendbox"><div class="sheet"><h3>Send your answers</h3><p id="sendinfo"></p>
+  <button class="primary" id="mail">Email to MYTHIFI</button><button id="copy">Copy the list</button><button id="close">Cancel</button></div></div>
+<script src="pairs.js"></script>
+<script>
+const GR=[["DS","Brand New (DS)","Never worn or tried on"],["VNDS","VNDS","Tried on or worn once, looks new"],["Excellent","Pre-owned, Excellent","Worn, light wear only"],["Good","Pre-owned, Good","Clear wear, still clean and solid"],["Fair","Pre-owned, Fair","Heavy wear or a real defect"]];
+const KEY="kixsole-dec18-v1",TO="arc@mythifi.com",P=window.PAIRS||[],$=i=>document.getElementById(i);
+let T={};try{T=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+let f="need",cur=-1,view=[];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const lab=g=>{const x=GR.find(a=>a[0]===g);return x?x[1]:""};
+const set=(p,o)=>{T[p.id]=Object.assign({},T[p.id],o);try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}stats()};
+// done only when he pressed Save & next (or can't find): prefilled values alone never count as his answer
+const done=p=>!!(T[p.id]&&(T[p.id].ok||T[p.id].gone));
+function stats(){const n=P.filter(done).length,k=P.filter(p=>p.need.length&&!done(p)).length;$("count").textContent=n+" of "+P.length+" done"+(k?" · "+k+" need your answer":"");$("bar").style.width=(P.length?100*n/P.length:0)+"%"}
+const NT={grade:"Condition",price:"Price",size:"Size",question:"Question"};
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  view=P.filter(p=>(!q||(p.name+" "+p.size+" "+p.id).toLowerCase().includes(q))&&(q||f==="all"||(f==="done"?done(p):!done(p)&&(f==="need")===!!p.need.length)));
+  const ul=$("list");ul.textContent="";
+  if(!view.length){const li=el("li");li.append(el("p","",q?"No pairs match.":f==="done"?"Nothing done yet.":"All done here. Tap Send."));ul.append(li);return}
+  view.forEach((p,i)=>{const li=el("li"),b=el("button","r"),im=el("img");im.loading="lazy";im.src=p.photos[0];im.alt="";
+    const t=el("div","t");t.append(el("div","n",p.name),el("div","s",(p.size?"Size "+p.size:"Size?")+" · "+p.id));
+    const d=done(p),x=T[p.id]||{};b.append(im,t,el("span","tag"+(d?" done":p.need.length?" need":""),d?(x.gone?"Not found":"Done"):p.need.length?NT[p.need[0]]+(p.need.length>1?" +"+(p.need.length-1):""):"Check"));
+    b.onclick=()=>show(i);li.append(b);ul.append(li)});
+}
+function pick(box,list,val,fn){box.textContent="";list.forEach(([k,l,d,c])=>{const b=el("button","opt"+(c||"")+(val===k?" on":""));b.setAttribute("aria-pressed",val===k);b.append(el("b","",l));if(d)b.append(el("span","",d));b.onclick=()=>{fn(k);pick(box,list,k,fn)};box.append(b)})}
+function show(i){cur=i;const p=view[i];if(!p){close_();return}const t=T[p.id]||{};
+  $("pos").textContent=(i+1)+" of "+view.length;const car=$("car");car.textContent="";
+  p.photos.forEach((s,k)=>{const im=el("img");im.src=s;im.alt="Photo "+(k+1);if(k>1)im.loading="lazy";car.append(im)});car.scrollLeft=0;
+  const dt=()=>{$("dots").textContent="Photo "+(Math.round(car.scrollLeft/car.clientWidth)+1)+" of "+p.photos.length};car.onscroll=dt;
+  $("dn").textContent=p.name;$("ds").textContent=(p.size?"Size "+p.size:"Size to confirm")+" · "+p.id;
+  const fx=$("facts");fx.textContent="";if(p.live)fx.append(el("div","","On your site now: "+p.live));if(p.sticker)fx.append(el("div","","Sticker: "+p.sticker));if(p.square)fx.append(el("div","","In your Square: "+p.square));if(p.more)fx.append(el("div","",p.more));
+  const ph=k=>{set(p,{ph:k});$("phw").style.display=k==="bad"?"block":"none"};
+  pick($("ph"),[["good","Look good"],["bad","Something's wrong","", " bad"]],t.ph,ph);$("phw").style.display=t.ph==="bad"?"block":"none";$("phn").value=t.phn||"";
+  const a=$("askbox");a.textContent="";if(p.q){const b=el("div","ask"),l=el("b","",p.q),n=el("input","txt");n.id="ans";n.placeholder="Your answer";n.setAttribute("aria-label",p.q);n.value=t.a||"";b.append(l,n);a.append(b)}
+  pick($("grades"),GR,t.g||p.g,k=>set(p,{g:k}));
+  $("price").value=t.p!=null?t.p:p.price;$("plab").textContent=p.price?"Price (filled in; change it if it's wrong)":"Price";$("note").value=t.n||"";$("miss").textContent="";
+  $("detail").style.display="block";$("detail").scrollTop=0;document.body.style.overflow="hidden";dt()}
+function keep(){const p=view[cur];if(!p)return;const o={},t=T[p.id]||{},v=$("price").value.trim().replace(/[^0-9.]/g,""),w=(k,x)=>{if(x!==(t[k]||""))o[k]=x};
+  if(v!==(t.p!=null?t.p:p.price))o.p=v;w("n",$("note").value.trim());w("phn",$("phn").value.trim());if($("ans"))w("a",$("ans").value.trim());if(Object.keys(o).length)set(p,o)}
+function close_(){keep();$("detail").style.display="none";document.body.style.overflow="";stats();render()}
+// the list does not change while a pair is open, so "next" is always the following pair
+const fwd=()=>cur+1<view.length?show(cur+1):close_();
+$("back").onclick=close_;$("skip").onclick=()=>{keep();fwd()};
+$("next").onclick=()=>{keep();const p=view[cur],t=T[p.id]||{},m=[];
+  if(!t.ph)m.push("say if the photos look good");if(t.ph==="bad"&&!t.phn)m.push("say what's wrong with the photos");if(p.q&&!t.a)m.push("answer the question");
+  if(!(t.g||p.g))m.push("pick a condition");if(!(t.p!=null?t.p:p.price))m.push("add a price");
+  if(m.length){$("miss").textContent="Still to do: "+m.join(", ")+".";return}set(p,{ok:1,gone:0});fwd()};
+$("clear").onclick=()=>{const p=view[cur];delete T[p.id];set(p,{});delete T[p.id];localStorage.setItem(KEY,JSON.stringify(T));const c=cur;cur=-1;show(c);stats()};
+$("cant").onclick=()=>{keep();set(view[cur],{gone:1,ok:0});fwd()};
+const mv=d=>{const c=$("car");c.scrollTo({left:(Math.round(c.scrollLeft/c.clientWidth)+d)*c.clientWidth,behavior:"smooth"})};$("pv").onclick=()=>mv(-1);$("nx").onclick=()=>mv(1);
+document.addEventListener("keydown",e=>{if($("detail").style.display!=="block"||/INPUT/.test(e.target.tagName))return;if(e.key==="ArrowRight")mv(1);if(e.key==="ArrowLeft")mv(-1);if(e.key==="Escape")close_()});
+$("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;f=b.dataset.f;[...$("chips").children].forEach(c=>c.classList.toggle("on",c===b));render()};$("q").oninput=render;
+function body(){const L=P.filter(done).map(p=>{const t=T[p.id];if(t.gone)return p.id+" | NOT FOUND OR SOLD"+(t.n?" | "+t.n:"");
+  return [p.id,lab(t.g||p.g),"$"+(t.p!=null?t.p:p.price),t.ph==="good"?"photos ok":"PHOTOS: "+t.phn,t.a?"ANSWER: "+t.a:"",t.n?"FLAWS: "+t.n:""].filter(Boolean).join(" | ")});
+  return "Kix & Sole new photos, "+L.length+" of "+P.length+" done\n\n"+L.join("\n")+"\n"}
+$("sendBtn").onclick=()=>{const n=P.filter(done).length;$("mail").disabled=$("copy").disabled=!n;$("sendinfo").textContent=n?"Sends the "+n+" pairs you've finished. You can keep going and send again later.":"Nothing finished yet. Open a pair and tap Save & next.";$("sendbox").style.display="flex"};
+$("close").onclick=()=>$("sendbox").style.display="none";
+$("mail").onclick=()=>{location.href="mailto:"+TO+"?subject="+encodeURIComponent("Kix & Sole new photos: "+P.filter(done).length+" of "+P.length)+"&body="+encodeURIComponent(body())};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(body());$("sendinfo").textContent="Copied. Paste it into an email or text to MYTHIFI."}catch(e){$("sendinfo").textContent="Couldn't copy on this phone. Use Email instead."}};
+stats();render();
+</script>
+</body></html>
